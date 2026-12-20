@@ -1,0 +1,16 @@
+{
+  "data_stream-mnth_stepType-avgua.nc": {
+    "sha256": "a2c984243ee1f2b3425c8bff15bd20452fdab376ae5415c56eed8e29bdd7016f",
+    "size_bytes": 41172787,
+    "product_doi": "10.24381/cds.f17050d7"
+  },
+  "data_stream-moda_stepType-avgua.nc": {
+    "sha256": "46478793c2955b45f05d70eebd1869697d0cfb6488f561bbad17c70d723a52c8",
+    "size_bytes": 1691564,
+    "product_doi": "10.24381/cds.f17050d7"
+  },
+  "wrf_pressure_gradient_rerun.zip": {
+    "sha256": "ba7ec2e1229637b10be217c255483906f386839c3128455939e3f228e9417892",
+    "size_bytes": 230993
+  }
+}

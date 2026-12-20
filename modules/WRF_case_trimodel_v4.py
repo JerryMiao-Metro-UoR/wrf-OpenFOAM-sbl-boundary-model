@@ -85,17 +85,17 @@ from wrf_pressure_gradient import diagnose_geostrophic
 @dataclass(frozen=True)
 class RealCaseConfig:
     wrf_file: str = (
-        r"C:\Users\zaish\Desktop\dissertation\WRF"
-        r"\wrfout_d01_2024-01-01_00_00_00_trimmed.nc"
+        r".."
+        r"/wrfout_d01_2024-01-01_00_00_00_trimmed.nc"
     )
 
     era5_mnth_roughness_file: str = (
-        r"C:\Users\zaish\Desktop\dissertation\WRF"
-        r"\data_stream-mnth_stepType-avgua.nc"
+        r".."
+        r"/data_stream-mnth_stepType-avgua.nc"
     )
     era5_moda_roughness_file: str = (
-        r"C:\Users\zaish\Desktop\dissertation\WRF"
-        r"\data_stream-moda_stepType-avgua.nc"
+        r".."
+        r"/data_stream-moda_stepType-avgua.nc"
     )
 
     start_utc: str = "2024-01-01 17:00:00"

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the Git commit used for your experiments."
+authors:
+  - family-names: Miao
+    given-names: Zaishi
+title: "Towards a WRF–OpenFOAM Link for Stable Boundary Layers: Calibration and Transfer Testing of a k–ε Closure"
+type: software
+repository-code: "https://github.com/JerryMiao-Metro-UoR/wrf-OpenFOAM-sbl-boundary-model"

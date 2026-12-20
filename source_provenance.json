@@ -1,0 +1,133 @@
+{
+  "package": "wrf_pressure_gradient_rerun",
+  "raw_data_bundled": false,
+  "real_experiment_executed_here": false,
+  "archived_proxy_version_modified": false,
+  "source_records": [
+    {
+      "module": "somrath_cuxart_three_model_full_time_comparison.py",
+      "baseline_file": "somrath_cuxart_three_model_full_time_comparison(10).py",
+      "baseline_sha256": "7c09ce74c1fc8f66295dd167e998e2c49a1df892a2035453066ebb38e750f2d5",
+      "delivered_sha256": "7c09ce74c1fc8f66295dd167e998e2c49a1df892a2035453066ebb38e750f2d5",
+      "byte_identical": true
+    },
+    {
+      "module": "WRF_case_trimodel_v4.py",
+      "baseline_file": "WRF_case_trimodel_v4(8).py",
+      "baseline_sha256": "9c4fef3a5db01a7e3989f1ce34e6506f9378f646522a54ebd8ae7cc7d73b127f",
+      "delivered_sha256": "3d4c780639630bfb21e41ae3d74de231fbd807ceae2fa56f6376c042f51beb39",
+      "byte_identical": false
+    },
+    {
+      "module": "wrf_pressure_gradient.py",
+      "baseline_file": "wrf_pressure_gradient.py",
+      "baseline_sha256": "54edbe9fc76a48b08a0275b138f8ac7c0ee2c0efbcd9a3da1df872cf0fd8d4ef",
+      "delivered_sha256": "54edbe9fc76a48b08a0275b138f8ac7c0ee2c0efbcd9a3da1df872cf0fd8d4ef",
+      "byte_identical": true
+    },
+    {
+      "module": "wrf_multislice_walkforward_calibration.py",
+      "baseline_file": "wrf_multislice_walkforward_calibration.py",
+      "baseline_sha256": "ddff16348133fd5e6cc580c6de674137ce43d29449716cb48d4e243c71a827a1",
+      "delivered_sha256": "f91902453ffa4099688274e3df5305ee1051b58d2a1851eeba39454ca8c7d206",
+      "byte_identical": false
+    },
+    {
+      "module": "wrf_multislice_walkforward_category_balanced.py",
+      "baseline_file": "wrf_multislice_walkforward_category_balanced(5).py",
+      "baseline_sha256": "1831f5440e999f8916ec1807b3f3574762762d3b17e6d6e605b9448f14a0b9c3",
+      "delivered_sha256": "1831f5440e999f8916ec1807b3f3574762762d3b17e6d6e605b9448f14a0b9c3",
+      "byte_identical": true
+    },
+    {
+      "module": "wrf_direct_targets.py",
+      "baseline_file": "wrf_direct_targets.py",
+      "baseline_sha256": "ef1baff6e110f864ddeb783f577b8fda499686b6b295c8741122dd19f82182ea",
+      "delivered_sha256": "ef1baff6e110f864ddeb783f577b8fda499686b6b295c8741122dd19f82182ea",
+      "byte_identical": true
+    },
+    {
+      "module": "wrf_direct_runtime.py",
+      "baseline_file": "wrf_direct_runtime.py",
+      "baseline_sha256": "0ada7c731ec0ba1b5c89600157993a15429f49585bbdc26c319ddddf85389783",
+      "delivered_sha256": "9bb6f113fa0e5d6c8a80e0c4e0fd77781e490b8530a9deee28c467bcdbdecd4b",
+      "byte_identical": false
+    },
+    {
+      "module": "wrf_direct_plots.py",
+      "baseline_file": "wrf_direct_plots.py",
+      "baseline_sha256": "fca924c0f83c456dbd4fc3a3820c442d5b23c40fd0417bf0e9e18f10ab607ec5",
+      "delivered_sha256": "601e58d42ed334b7d9830b4c878b847251734619d9ca1edd6370587daf1ff390",
+      "byte_identical": false
+    },
+    {
+      "module": "wrf_four_model_hx_comparison.py",
+      "baseline_file": "wrf_four_model_hx_comparison.py",
+      "baseline_sha256": "342ef3b23edbd953425d560889ea82514b238e7fa7e65bcdbd4c7561b0b71e71",
+      "delivered_sha256": "8d663c4ad221aee87997a59274548fafb52dcf56afb9a95993941cae3914e67d",
+      "byte_identical": false
+    },
+    {
+      "module": "wrf_second_file_frozen_evaluation.py",
+      "baseline_file": "wrf_second_file_frozen_evaluation(3).py",
+      "baseline_sha256": "5fc37b1f345e64f5995104875080b527464bcd63ff67bcdb9643b7258ee5b083",
+      "delivered_sha256": "0529a7a70fad3d24f3d0f81abd28895244671e413cfacf75adcf945269cf742f",
+      "byte_identical": false
+    },
+    {
+      "module": "wrf_sbl_macro_local_v2.py",
+      "baseline_file": "wrf_sbl_macro_local_v2(5).py",
+      "baseline_sha256": "a7617a5468b5dc2c05d60e2948ceaf473a8599e5a1230f097286f7f138e33b9f",
+      "delivered_sha256": "64202335235bd27f6721e1f1d879a603e0d3301143bf1b6e6439612aa01c0aa9",
+      "byte_identical": false
+    },
+    {
+      "module": "s4_detailed_screening.py",
+      "baseline_file": "s4_detailed_screening(3).py",
+      "baseline_sha256": "938e8e9f30384e56efb0e1438981ba9cf5b891fbdfc0696df75f8b59ae8a5f6c",
+      "delivered_sha256": "9613d1fae2a4c03789673b3f2ffc3734ed96cd30447680e0b47176ffdeda8b08",
+      "byte_identical": false
+    },
+    {
+      "module": "plot_wrf_ch5_inputs.py",
+      "baseline_file": "plot_wrf_ch5_inputs.py",
+      "baseline_sha256": "f2469cac80656d9ca946df09024c5e04e2d253f0ea26aaf65ab2ec1fb02b3148",
+      "delivered_sha256": "f903a626a51196f651978357445b03ec862b468b242c7741c5058d4d6f5cbd35",
+      "byte_identical": false
+    },
+    {
+      "module": "wrf_native_inputs.py",
+      "baseline_file": "extract_wrf_inputs.py",
+      "baseline_sha256": "e73d98bc71be937918d22789eda96474df7c527d2f8335a831c280f0f4b8179d",
+      "delivered_sha256": "2ee650f7ff521b2e60d003ff7475b1062fbe5ca0a28436e7faa2792cb2eee153",
+      "byte_identical": false
+    }
+  ],
+  "adapter_functions_ast_unchanged": {
+    "run_kepsilon_real": true,
+    "run_qnse_real": true,
+    "config_at_real_time": true,
+    "extract_wrf_mass_state": true
+  },
+  "preserved_whole_modules": {
+    "somrath_cuxart_three_model_full_time_comparison.py": true,
+    "wrf_pressure_gradient.py": true,
+    "wrf_multislice_walkforward_category_balanced.py": true,
+    "wrf_direct_targets.py": true
+  },
+  "validation": {
+    "portable_unit_tests": 20,
+    "additional_direct_tests": 9,
+    "synthetic_input_cases_prepared": 50,
+    "synthetic_pressure_time_segment_records": 60,
+    "synthetic_source_pipeline_exercised": true,
+    "solver_output_arrays_bitwise_unchanged": 50,
+    "maximum_test_momentum_closure_m_s2": 4.438506853721158e-15
+  },
+  "notes": [
+    "All tests are synthetic or input-CSV checks, not new physical experiment results.",
+    "Two retrieved screening helpers still used dataset T00; restored fixed300K to match intended current reconstruction.",
+    "New fitted vectors are exported from each rerun; none are bundled.",
+    "GABLS solver unchanged; historical external illustrations are not reproduced."
+  ]
+}

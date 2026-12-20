@@ -1,0 +1,76 @@
+{
+  "data_directory": "..",
+  "era5_mnth": "data_stream-mnth_stepType-avgua.nc",
+  "era5_moda": "data_stream-moda_stepType-avgua.nc",
+  "cases": [
+    {
+      "date": "2024-01-01",
+      "wrf": "wrfout_d01_2024-01-01_00_00_00_trimmed.nc",
+      "hours": [
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "date": "2024-01-02",
+      "wrf": "wrfout_d01_2024-01-02_00_00_00_trimmed.nc",
+      "hours": [
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    }
+  ],
+  "output_directory": "results",
+  "walk_forward": {
+    "first_hour_utc": 17,
+    "final_hour_utc": 22,
+    "target_lat_deg": 20.0,
+    "lon_min_deg": 47.2,
+    "lon_max_deg": 51.7,
+    "n_longitude_segments": 5,
+    "lat_half_width_cells": 1,
+    "require_wrf_stable": true,
+    "min_theta2_minus_surface_k": 0.0,
+    "max_mean_hfx_w_m2": 0.0,
+    "min_valid_segments": 2,
+    "spatial_std_penalty": 0.25,
+    "search_levels": 2,
+    "max_coordinate_sweeps_per_level": 2,
+    "step_shrink": 0.5,
+    "min_improvement": 0.0001,
+    "c1_bounds": [
+      1.2,
+      1.85
+    ],
+    "c2_bounds": [
+      0.0,
+      0.65
+    ],
+    "c3_bounds": [
+      0.2,
+      1.55
+    ],
+    "c4_bounds": [
+      1.55,
+      2.05
+    ],
+    "ceps_bounds": [
+      0.1,
+      1.05
+    ],
+    "c1_step": 0.1,
+    "c2_step": 0.1,
+    "c3_step": 0.1,
+    "c4_step": 0.1,
+    "ceps_step": 0.1,
+    "scan_c1_c4_interaction": true,
+    "scan_c3_ceps_interaction": true,
+    "cap_fraction_tolerance": 0.01
+  }
+}

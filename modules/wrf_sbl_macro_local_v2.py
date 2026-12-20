@@ -38,7 +38,7 @@ deep-boundary-layer flag and are penalised softly rather than deleted.
 
 Expected WRF files
 ------------------
-C:\\Users\\zaish\\Desktop\\dissertation\\WRF\\
+..\\
     wrfout_d01_2024-01-01_00_00_00_trimmed.nc
     wrfout_d01_2024-01-02_00_00_00_trimmed.nc
 
@@ -84,12 +84,12 @@ from scipy.ndimage import (
 # =============================================================================
 
 WRF_FILES = [
-    Path(r"C:\Users\zaish\Desktop\dissertation\WRF\wrfout_d01_2024-01-01_00_00_00_trimmed.nc"),
-    Path(r"C:\Users\zaish\Desktop\dissertation\WRF\wrfout_d01_2024-01-02_00_00_00_trimmed.nc"),
+    Path(r"../wrfout_d01_2024-01-01_00_00_00_trimmed.nc"),
+    Path(r"../wrfout_d01_2024-01-02_00_00_00_trimmed.nc"),
 ]
 
 OUTPUT_DIR = (
-    Path(r"C:\Users\zaish\Desktop\dissertation\WRF")
+    Path(r"..")
     / "sbl_macro_local_v2_output"
 )
 

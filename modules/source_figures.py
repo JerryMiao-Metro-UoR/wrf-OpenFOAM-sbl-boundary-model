@@ -18,6 +18,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.ticker import MultipleLocator
 import numpy as np
 import pandas as pd
 
@@ -127,13 +128,40 @@ def _prepare_forcing(settings, output, segments):
     return rows
 
 
+def _visible_profile_x_values(x, z, lower, upper):
+    """Return x values of a polyline clipped to the displayed height interval.
+
+    Axis limits must ignore off-screen native levels, but include the exact
+    linear intersections with the lower/upper plot boundaries.  Finite runs
+    remain separate: missing values must not create a new line segment.
+    The original arrays are neither truncated nor changed.
+    """
+    x = np.asarray(x, dtype=float)
+    z = np.asarray(z, dtype=float)
+    if x.ndim != 1 or z.ndim != 1 or x.shape != z.shape:
+        raise ValueError("A profile requires matching one-dimensional x and z arrays.")
+    if not np.isfinite([lower, upper]).all() or lower > upper:
+        raise ValueError("The visible height interval must be finite and ordered.")
+    finite = np.isfinite(x) & np.isfinite(z)
+    values = x[finite & (z >= lower) & (z <= upper)].tolist()
+    for index in np.flatnonzero(finite[:-1] & finite[1:]):
+        z0, z1 = z[index:index + 2]
+        if z0 == z1:
+            continue
+        for boundary in (lower, upper):
+            if min(z0, z1) <= boundary <= max(z0, z1):
+                weight = (boundary - z0) / (z1 - z0)
+                values.append(float(x[index] + weight * (x[index + 1] - x[index])))
+    return np.asarray(values, dtype=float)
+
+
 def _theta_audit(cases, base, stem):
     dates = list(dict.fromkeys(item[0] for item in cases))
     segments = list(dict.fromkeys(item[1] for item in cases))
     fig, axes = plt.subplots(len(dates), len(segments), figsize=(3.2*len(segments), 4.1*len(dates)),
                              sharey=True, squeeze=False)
-    handles = {}
-    for date, segment, cfg, inputs, t00 in cases:
+    handles, visible_values, payload_arrays, payload_cases = {}, [], {}, []
+    for case_index, (date, segment, cfg, inputs, t00) in enumerate(cases):
         ax = axes[dates.index(date), segments.index(segment)]
         z = base.build_grid(cfg).z_primary
         handles["Native WRF: T + 300 K"] = ax.plot(inputs.initial_native_theta_k,
@@ -141,15 +169,56 @@ def _theta_audit(cases, base, stem):
                 label="Native WRF: T + 300 K")[0]
         handles["Column initial profile"] = ax.plot(inputs.initial_theta, z,
                 color="#009E73", ls="--", label="Column initial profile")[0]
+        profiles = [(inputs.initial_native_theta_k, inputs.initial_native_height_m),
+                    (inputs.initial_theta, z)]
         if t00 is not None and abs(t00-300.0) > 1.0e-8:
             handles["T + T00: audit only"] = ax.plot(inputs.initial_native_theta_k + t00 - 300.0,
                     inputs.initial_native_height_m, color="#D55E00", ls=":", label="T + T00: audit only")[0]
+            profiles.append((inputs.initial_native_theta_k + t00 - 300.0,
+                             inputs.initial_native_height_m))
         ax.scatter([inputs.surface_theta_k[0]], [0], marker="D", color="#333333", s=22, clip_on=False)
         ax.scatter([inputs.wrf_theta2_k[0]], [2], marker="v", color="#333333", s=22, clip_on=False)
         ax.set(title=f"{date} | {segment}", xlabel=r"$\theta$ (K)", ylim=(0, cfg.domain_height_m))
         ax.grid(alpha=.2)
         if segments.index(segment) == 0:
             ax.set_ylabel("Height (m AGL)")
+        for theta, height in profiles:
+            visible_values.extend(_visible_profile_x_values(theta, height, 0.0, cfg.domain_height_m))
+        for theta, height in ((inputs.surface_theta_k[0], 0.0), (inputs.wrf_theta2_k[0], 2.0)):
+            if np.isfinite(theta) and 0.0 <= height <= cfg.domain_height_m:
+                visible_values.append(float(theta))
+
+        # Preserve exact plotting inputs, including off-screen native levels,
+        # so future figure-only changes do not require another WRF extraction.
+        prefix = f"case_{case_index:02d}"
+        arrays = dict(native_height_m=inputs.initial_native_height_m,
+                      native_theta_K=inputs.initial_native_theta_k,
+                      column_height_m=z, column_theta_K=inputs.initial_theta,
+                      surface_theta_K=[inputs.surface_theta_k[0]],
+                      theta_2m_K=[inputs.wrf_theta2_k[0]])
+        for name, values in arrays.items():
+            payload_arrays[f"{prefix}_{name}"] = np.array(values, copy=True)
+        payload_cases.append(dict(array_prefix=prefix, date=str(date), segment=str(segment),
+                                  domain_height_m=float(cfg.domain_height_m),
+                                  t00_K=None if t00 is None else float(t00)))
+
+    if not visible_values:
+        raise ValueError("The theta audit contains no finite values in its displayed height range.")
+    visible_min, visible_max = float(np.min(visible_values)), float(np.max(visible_values))
+    padding = max(0.5, 0.05 * (visible_max - visible_min))
+    limits = (float(np.floor(visible_min - padding)), float(np.ceil(visible_max + padding)))
+    for ax in axes.flat:
+        ax.set_xlim(*limits)
+        ax.xaxis.set_major_locator(MultipleLocator(5.0))
+    stem = Path(stem)
+    stem.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(stem.with_suffix(".npz"), **payload_arrays)
+    _write_json(stem.with_suffix(".json"), dict(
+        schema_version=1, figure="WRF potential-temperature reconstruction audit",
+        cases=payload_cases, shared_theta_limits_K=list(limits), major_tick_interval_K=5.0,
+        limits_method="Finite visible polyline values, including height-boundary intersections "
+                      "and surface/2m anchors; T+T00 audit curve retained; shared across all panels.",
+        array_note="Exact plotting inputs, including all native levels; no digitisation or resampling."))
     fig.legend(handles=list(handles.values()), labels=list(handles), ncol=3, loc="upper center",
                bbox_to_anchor=(.5, .99), frameon=False)
     fig.text(.5, .02, "Initial stored UTC record; diamonds: surface; downward triangles: 2 m air. "
